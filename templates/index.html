@@ -1,0 +1,19 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section aria-labelledby="ann-title">
+  <h2 id="ann-title">{{ t['ann_title'] }}</h2>
+  <div id="ann-list" class="cards" role="region" aria-live="polite"></div>
+</section>
+<script>
+fetch('/api/announcements/').then(r=>r.json()).then(rows=>{
+  const root = document.getElementById('ann-list');
+  root.innerHTML = rows.map(a => `
+    <article class="card">
+      <h3>${a.title}</h3>
+      <p>${a.body}</p>
+      <small>Published: ${new Date(a.published_at).toLocaleString()}</small>
+    </article>`).join('');
+});
+</script>
+{% endblock %}

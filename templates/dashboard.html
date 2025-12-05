@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="grid2">
+  <div class="panel" aria-labelledby="ps-title">
+    <h2 id="ps-title">{{ t['pensioners_status'] }}</h2>
+    <div id="pensioners-table"></div>
+  </div>
+  <div class="panel" aria-labelledby="md-title">
+    <h2 id="md-title">{{ t['monthly_disbursement'] }}</h2>
+    <canvas id="financeChart" height="140" aria-label="Monthly Finance Chart" role="img"></canvas>
+  </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

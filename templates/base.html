@@ -1,0 +1,79 @@
+
+<!doctype html>
+<html lang="{{ lang }}" dir="ltr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>CSIR Pensioners Portal</title>
+  <link href="https://fonts.googleapis.com/css?family=Noto+Sans:400,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+</head>
+<body class="hh-bg">
+<a class="skip-link" href="#main">{{ t['skip_to_content'] }}</a>
+<header class="brand-bar" role="banner" aria-label="CSIR identity">
+  <div class="brand-line">
+    <span class="hi">{{ t['brand_hi'] }}</span>
+    <span class="en">{{ t['brand_en'] }}</span>
+    <span class="ministry">{{ t['brand_ministry'] }}</span>
+  </div>
+</header>
+<header class="site-header" role="navigation" aria-label="Primary">
+  <div class="brand">
+    <img src="{{ url_for('static', filename='img/csir_logo.png') }}" alt="CSIR India" class="logo">
+    <div class="brand-title">
+      <h1>CSIR Pensioners Portal</h1>
+      <p class="brand-sub">{{ t['lab_brand'] }}</p>
+    </div>
+  </div>
+  <nav>
+    <a href="{{ url_for('home') }}">{{ t['nav_home'] }}</a>
+    <a href="{{ url_for('downloads') }}">{{ t['nav_downloads'] }}</a>
+    <a href="{{ url_for('dashboard') }}">{{ t['nav_dashboard'] }}</a>
+    <a href="/admin/">{{ t['nav_admin'] }}</a>
+  </nav>
+  <div class="lang-switch" aria-label="Language selector">
+    <span>{{ t['lang_label'] }}:</span>
+    <a href="{{ url_for('set_lang', code='en') }}" lang="en">{{ t['lang_en'] }}</a>
+    <a href="{{ url_for('set_lang', code='hi') }}" lang="hi">{{ t['lang_hi'] }}</a>
+    <a href="{{ url_for('set_lang', code='ta') }}" lang="ta">{{ t['lang_ta'] }}</a>
+  </div>
+</header>
+<main id="main" class="container" tabindex="-1">
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer" role="contentinfo">
+  <div>© {{ 2025 }} {{ t['footer_copy'] }}</div>
+  <div class="footer-links">
+    <a href="https://www.csir.res.in/en/guidelines-for-logo" target="_blank" rel="noopener">{{ t['footer_logo_guidelines'] }}</a>
+    <a href="{{ url_for('logo_policy') }}">{{ t['footer_logo_policy'] }}</a>
+    <a href="{{ url_for('accessibility') }}">{{ t['accessibility'] }}</a>
+    <a href="{{ url_for('sitemap') }}">{{ t['sitemap'] }}</a>
+    <a href="{{ url_for('help_page') }}">{{ t['help'] }}</a>
+    <a href="{{ url_for('contact') }}">{{ t['contact'] }}</a>
+    <a href="{{ url_for('feedback') }}">{{ t['feedback'] }}</a>
+    <span class="last-updated">Last updated: {{ last_updated }}</span>
+  </div>
+  <div class="national-portals" aria-label="National portals and platforms">
+    <span>National Portals:</span>
+    <a href="https://www.india.gov.in/" target="_blank" rel="noopener" aria-label="National Portal of India">
+      <img src="{{ url_for('static', filename='img/india_portal.png') }}" alt="National Portal of India logo" height="28">
+    </a>
+    <a href="https://www.mygov.in/" target="_blank" rel="noopener" aria-label="MyGov">
+      <img src="{{ url_for('static', filename='img/mygov.png') }}" alt="MyGov logo" height="28">
+    </a>
+    <a href="https://digilocker.gov.in/" target="_blank" rel="noopener" aria-label="DigiLocker">
+      <img src="{{ url_for('static', filename='img/digilocker.png') }}" alt="DigiLocker logo" height="28">
+    </a>
+    <a href="https://web.umang.gov.in/" target="_blank" rel="noopener" aria-label="UMANG">
+      <img src="{{ url_for('static', filename='img/umang.png') }}" alt="UMANG logo" height="28">
+    </a>
+    <a href="https://www.nic.gov.in/" target="_blank" rel="noopener" aria-label="National Informatics Centre">
+      <img src="{{ url_for('static', filename='img/nic.png') }}" alt="NIC logo" height="28">
+    </a>
+  </div>
+</footer>
+</body>
+</html>

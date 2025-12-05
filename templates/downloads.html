@@ -1,0 +1,23 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ t['downloads_title'] }}</h2>
+<div class="tabs">
+  <button onclick="load('public')" class="button--csir">Public</button>
+  <button onclick="load('employee')" class="button--csir">Employees</button>
+  <button onclick="load('pensioner')" class="button--csir">Pensioners</button>
+  <button onclick="load('life_certificate')" class="button--csir">Life Certificate</button>
+</div>
+<ul id="files" aria-live="polite"></ul>
+<script>
+function load(cat){
+  fetch(`/api/files/list/${cat}`).then(r=>r.json()).then(rows=>{
+    files.innerHTML = rows.map(f=>`<li>
+      <a href="/api/files/download/${cat}/${encodeURIComponent(f.filename)}">${f.original_name}</a>
+      <small>(${(f.size_bytes/1024/1024).toFixed(2)} MB)</small>
+    </li>`).join('');
+  });
+}
+load('public');
+</script>
+{% endblock %}
