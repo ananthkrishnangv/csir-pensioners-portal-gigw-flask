@@ -1,0 +1,15 @@
+
+[Unit]
+Description=CSIR Pensioners Portal (Gunicorn)
+After=network.target
+
+[Service]
+User=nginx
+Group=nginx
+WorkingDirectory=/var/www/csir-pensioners-portal-gigw
+Environment="SECRET_KEY=<strong-secret>"
+ExecStart=/var/www/csir-pensioners-portal-gigw/.venv/bin/gunicorn -w 3 -b 127.0.0.1:8000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
